@@ -1183,3 +1183,238 @@
           reader.onload = () => {
             setCoverData(String(reader.result || ''));
             showToast('GAMBAR DIMUAT');
+          };
+          reader.readAsDataURL(file);
+          coverFileInput.value = '';
+        });
+
+        document.getElementById('btn-clear-cover').addEventListener('click', () => {
+          setCoverData('');
+          showToast('COVER DIHAPUS');
+        });
+
+        document.getElementById('cover-zoom-range').addEventListener('input', (e) => {
+          coverZoom = Number(e.target.value) / 100;
+          updateCoverEditorView();
+        });
+
+        document.getElementById('btn-reset-cover-frame').addEventListener('click', () => {
+          resetCoverTransform();
+        });
+
+        const coverStage = document.getElementById('cover-editor-stage');
+        coverStage.addEventListener('pointerdown', (e) => {
+          if (!coverSourceData) return;
+          isDraggingCover = true;
+          dragStartX = e.clientX - coverPanX;
+          dragStartY = e.clientY - coverPanY;
+          coverStage.setPointerCapture(e.pointerId);
+        });
+
+        coverStage.addEventListener('pointermove', (e) => {
+          if (!isDraggingCover) return;
+          coverPanX = e.clientX - dragStartX;
+          coverPanY = e.clientY - dragStartY;
+          updateCoverEditorView();
+        });
+
+        coverStage.addEventListener('pointerup', (e) => {
+          if (!isDraggingCover) return;
+          isDraggingCover = false;
+          if (coverStage.hasPointerCapture(e.pointerId)) {
+            coverStage.releasePointerCapture(e.pointerId);
+          }
+        });
+
+        /* Auto theme & icon suggestion when typing new game title */
+        document.getElementById('field-title').addEventListener('input', (e) => {
+          const idVal = document.getElementById('field-id').value;
+          if (!idVal) {
+            formTheme = detectAutoTheme(e.target.value);
+            formIcon = detectAutoIcon(e.target.value);
+            renderModalPickers();
+          }
+        });
+
+        document.getElementById('btn-close-modal').addEventListener('click', closeGameModal);
+        document.getElementById('btn-cancel-modal').addEventListener('click', closeGameModal);
+        document.getElementById('game-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'game-modal') closeGameModal();
+        });
+
+        document.getElementById('game-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = document.getElementById('field-id').value.trim();
+          const title = document.getElementById('field-title').value.trim();
+          const rawUrl = document.getElementById('field-url').value.trim();
+          const tag = document.getElementById('field-tag').value.trim().toUpperCase() || 'GAME';
+          const cover = exportCroppedCoverDataUrl();
+
+          if (!title) {
+            document.getElementById('field-title').focus();
+            return;
+          }
+          if (!rawUrl) {
+            document.getElementById('field-url').focus();
+            return;
+          }
+
+          const cleanUrl = normalizeUrl(rawUrl);
+
+          if (id) {
+            const idx = games.findIndex((g) => g.id === id);
+            if (idx !== -1) {
+              games[idx] = {
+                ...games[idx],
+                title,
+                url: cleanUrl,
+                tag,
+                cover,
+                theme: formTheme,
+                icon: formIcon
+              };
+              selectedIndex = idx;
+            }
+            if (saveGames()) {
+              closeGameModal();
+              renderHero();
+              renderStrip();
+              showToast('TERSIMPAN');
+            }
+          } else {
+            const newItem = {
+              id: 'game-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+              title,
+              url: cleanUrl,
+              tag,
+              cover,
+              theme: formTheme,
+              icon: formIcon
+            };
+            games.unshift(newItem);
+            selectedIndex = 0;
+            if (saveGames()) {
+              closeGameModal();
+              renderHero();
+              renderStrip();
+              showToast('GAME DITAMBAHKAN');
+            } else {
+              games.shift();
+            }
+          }
+        });
+
+        /* Delete Modal */
+        document.getElementById('btn-delete-cancel').addEventListener('click', closeDeleteModal);
+        document.getElementById('delete-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'delete-modal') closeDeleteModal();
+        });
+        document.getElementById('btn-delete-confirm').addEventListener('click', () => {
+          if (!pendingDeleteId) return;
+          games = games.filter((g) => g.id !== pendingDeleteId);
+          if (selectedIndex >= games.length) selectedIndex = Math.max(0, games.length - 1);
+          saveGames();
+          closeDeleteModal();
+          renderHero();
+          renderStrip();
+          showToast('DIHAPUS');
+        });
+
+        /* Export JSON */
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify({ app: 'BELAJAR MENGGEMBIRAKAN', games }, null, 2)], {
+            type: 'application/json'
+          });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `BELAJAR_MENGGEMBIRAKAN_${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('EKSPOR BERHASIL');
+        });
+
+        /* Import JSON */
+        const importInput = document.getElementById('input-import-file');
+        document.getElementById('btn-import-json').addEventListener('click', () => importInput.click());
+        importInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || '{}'));
+              const list = Array.isArray(parsed) ? parsed : parsed.games;
+              if (Array.isArray(list)) {
+                const validItems = list
+                  .filter((item) => item && item.title && item.url)
+                  .map((item) => ({
+                    id: 'imp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                    title: String(item.title).trim(),
+                    url: normalizeUrl(item.url),
+                    tag: String(item.tag || 'GAME').trim().toUpperCase(),
+                    cover: String(item.cover || '').trim(),
+                    theme: COLOR_THEMES.some((t) => t.key === item.theme) ? item.theme : detectAutoTheme(item.title),
+                    icon: item.icon || detectAutoIcon(item.title)
+                  }));
+                if (validItems.length > 0) {
+                  games = [...validItems, ...games];
+                  selectedIndex = 0;
+                  saveGames();
+                  renderHero();
+                  renderStrip();
+                  showToast(`+${validItems.length} GAME`);
+                }
+              }
+            } catch (err) {}
+            importInput.value = '';
+          };
+          reader.readAsText(file);
+        });
+
+        /* Keyboard Navigation */
+        document.addEventListener('keydown', (e) => {
+          const gameModalOpen = !document.getElementById('game-modal').classList.contains('hidden');
+          const delModalOpen = !document.getElementById('delete-modal').classList.contains('hidden');
+
+          if (e.key === 'Escape') {
+            if (gameModalOpen) closeGameModal();
+            if (delModalOpen) closeDeleteModal();
+            return;
+          }
+
+          if (gameModalOpen || delModalOpen) return;
+          if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            selectIndex(selectedIndex + 1, true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            selectIndex(selectedIndex - 1, true);
+          } else if (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON' && document.activeElement?.tagName !== 'A') {
+            e.preventDefault();
+            launchCurrentGame();
+          }
+        });
+      }
+
+      function init() {
+        ConsoleSFX.init();
+        loadGames();
+        initEvents();
+        renderHero();
+        renderStrip();
+      }
+
+      return { init };
+    })();
+
+    document.addEventListener('DOMContentLoaded', () => {
+      LauncherApp.init();
+    });
+  </script>
+</body>
+</html>
