@@ -122,6 +122,11 @@
     .btn-play-glow:active {
       transform: scale(0.98);
     }
+
+    /* Custom Range Slider */
+    input[type="range"].cover-slider {
+      accent-color: #22d3ee;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased select-none">
@@ -208,9 +213,9 @@
           id="hero-cover-img"
           src=""
           alt=""
-          class="hidden absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"
+          class="hidden absolute inset-0 w-full h-full object-cover opacity-45 pointer-events-none"
         />
-        <div id="hero-gradient-overlay" class="absolute inset-0 pointer-events-none opacity-85"></div>
+        <div id="hero-gradient-overlay" class="absolute inset-0 pointer-events-none opacity-80"></div>
 
         <!-- Top Row: Tag Badge & Quick Edit/Delete -->
         <div class="relative z-10 flex items-center justify-between gap-3">
@@ -228,7 +233,7 @@
             <button
               id="btn-hero-edit"
               type="button"
-              title="Edit Game"
+              title="Edit Game & Cover"
               class="px-3.5 py-1.5 rounded-xl bg-black/45 hover:bg-white/20 border border-white/20 text-white font-console text-xs sm:text-sm font-bold tracking-wider transition cursor-pointer"
             >
               ✎ EDIT
@@ -277,7 +282,7 @@
       </div>
     </section>
 
-    <!-- Empty Library State (Only + TAMBAH GAME button, zero fluff) -->
+    <!-- Empty Library State -->
     <section id="empty-stage" class="hidden py-20 flex flex-col items-center justify-center">
       <button
         id="btn-empty-add"
@@ -324,15 +329,15 @@
   </footer>
 
   <!-- =======================================================================
-       ADD / EDIT GAME MODAL (COMPACT & CLEAN)
+       ADD / EDIT GAME MODAL (WITH DIRECT UPLOAD & COVER CROP/ZOOM EDITOR)
        ======================================================================= -->
   <div
     id="game-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto"
     role="dialog"
     aria-modal="true"
   >
-    <div class="w-full max-w-lg rounded-3xl bg-slate-950 border border-white/20 p-6 sm:p-7 shadow-2xl space-y-4">
+    <div class="w-full max-w-xl my-auto rounded-3xl bg-slate-950 border border-white/20 p-5 sm:p-7 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="modal-heading" class="font-game text-lg sm:text-xl font-black text-white tracking-wider">
           TAMBAH GAME
@@ -349,36 +354,21 @@
       <form id="game-form" class="space-y-4" novalidate>
         <input id="field-id" type="hidden" />
 
-        <!-- Judul Game -->
-        <div>
-          <label for="field-title" class="block font-game text-[11px] font-bold uppercase tracking-widest text-cyan-300 mb-1.5">
-            JUDUL GAME *
-          </label>
-          <input
-            id="field-title"
-            type="text"
-            required
-            placeholder="VERBAL LAB"
-            class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-cyan-400 focus:outline-none font-game text-sm font-bold text-white placeholder-white/30"
-          />
-        </div>
+        <!-- Judul Game & Tag -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="field-title" class="block font-game text-[11px] font-bold uppercase tracking-widest text-cyan-300 mb-1.5">
+              JUDUL GAME *
+            </label>
+            <input
+              id="field-title"
+              type="text"
+              required
+              placeholder="VERBAL LAB"
+              class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 focus:border-cyan-400 focus:outline-none font-game text-sm font-bold text-white placeholder-white/30"
+            />
+          </div>
 
-        <!-- Link / URL Game -->
-        <div>
-          <label for="field-url" class="block font-game text-[11px] font-bold uppercase tracking-widest text-cyan-300 mb-1.5">
-            LINK / URL GAME *
-          </label>
-          <input
-            id="field-url"
-            type="url"
-            required
-            placeholder="https://..."
-            class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-cyan-400 focus:outline-none font-ui text-sm text-cyan-200 placeholder-white/30"
-          />
-        </div>
-
-        <!-- Kategori / Tag + Cover Image URL (Optional) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="field-tag" class="block font-game text-[11px] font-bold uppercase tracking-widest text-white/70 mb-1.5">
               TAG / KATEGORI
@@ -391,17 +381,94 @@
               class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 focus:border-cyan-400 focus:outline-none font-game text-xs font-bold uppercase text-white placeholder-white/30"
             />
           </div>
+        </div>
 
-          <div>
-            <label for="field-cover" class="block font-game text-[11px] font-bold uppercase tracking-widest text-white/70 mb-1.5">
-              URL GAMBAR COVER
-            </label>
-            <input
-              id="field-cover"
-              type="url"
-              placeholder="https://... (opsional)"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 focus:border-cyan-400 focus:outline-none font-ui text-xs text-white placeholder-white/30"
+        <!-- Link / URL Game -->
+        <div>
+          <label for="field-url" class="block font-game text-[11px] font-bold uppercase tracking-widest text-cyan-300 mb-1.5">
+            LINK / URL GAME *
+          </label>
+          <input
+            id="field-url"
+            type="url"
+            required
+            placeholder="https://..."
+            class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 focus:border-cyan-400 focus:outline-none font-ui text-sm text-cyan-200 placeholder-white/30"
+          />
+        </div>
+
+        <!-- Unggah & Edit Gambar Cover Langsung -->
+        <div class="rounded-2xl bg-white/[0.03] border border-white/15 p-3.5 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-game text-[11px] font-bold uppercase tracking-widest text-cyan-300">
+              COVER GAME (UNGGAH &amp; ATUR TAMPILAN)
+            </span>
+
+            <div class="flex items-center gap-2">
+              <button
+                id="btn-upload-cover"
+                type="button"
+                class="px-3 py-1.5 rounded-lg bg-cyan-400/20 hover:bg-cyan-400/30 border border-cyan-300/40 text-cyan-200 font-game text-[10px] font-bold uppercase tracking-wider transition cursor-pointer"
+              >
+                📁 UNGGAH GAMBAR
+              </button>
+              <button
+                id="btn-clear-cover"
+                type="button"
+                class="hidden px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-game text-[10px] font-bold uppercase tracking-wider transition cursor-pointer"
+              >
+                HAPUS
+              </button>
+            </div>
+            <input id="input-cover-file" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <!-- Interactive Cover Frame Editor -->
+          <div
+            id="cover-editor-stage"
+            class="relative w-full h-40 sm:h-44 rounded-xl overflow-hidden bg-slate-900 border border-white/15 flex items-center justify-center cursor-grab active:cursor-grabbing"
+          >
+            <img
+              id="cover-editor-img"
+              src=""
+              alt="Pratinjau Cover"
+              draggable="false"
+              class="hidden max-w-none select-none pointer-events-none origin-center"
             />
+            <div id="cover-empty-hint" class="text-center px-4 pointer-events-none">
+              <div class="text-2xl mb-1">🖼️</div>
+              <div class="font-game text-[11px] font-bold uppercase tracking-wider text-white/60">
+                KLIK "UNGGAH GAMBAR" UNTUK MEMILIH FILE DARI PERANGKAT
+              </div>
+            </div>
+          </div>
+
+          <!-- Zoom & Reset Controls (Shown when cover active) -->
+          <div id="cover-adjust-controls" class="hidden space-y-2 pt-1">
+            <div class="flex items-center justify-between gap-3">
+              <label for="cover-zoom-range" class="font-game text-[10px] font-bold uppercase tracking-wider text-white/75 shrink-0">
+                ZOOM: <span id="cover-zoom-label" class="text-cyan-300">100%</span>
+              </label>
+              <input
+                id="cover-zoom-range"
+                type="range"
+                min="100"
+                max="260"
+                step="5"
+                value="100"
+                class="cover-slider w-full cursor-pointer"
+              />
+              <button
+                id="btn-reset-cover-frame"
+                type="button"
+                class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-game text-[10px] font-bold uppercase shrink-0 cursor-pointer"
+              >
+                RESET
+              </button>
+            </div>
+            <div class="font-ui text-[11px] text-white/55">
+              Seret gambar di kotak pratinjau untuk mengatur posisi tampilannya.
+            </div>
           </div>
         </div>
 
@@ -590,7 +657,6 @@
       }
     ];
 
-    /* Web Audio API Subtle Console Click / Launch SFX */
     const ConsoleSFX = (() => {
       let ctx = null;
       let enabled = true;
@@ -703,6 +769,15 @@
       let formIcon = '🎮';
       let pendingDeleteId = null;
 
+      /* Interactive Cover Editor State */
+      let coverSourceData = '';
+      let coverZoom = 1;
+      let coverPanX = 0;
+      let coverPanY = 0;
+      let isDraggingCover = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+
       function loadGames() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -719,7 +794,13 @@
       }
 
       function saveGames() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(games));
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(games));
+          return true;
+        } catch (err) {
+          showToast('PENYIMPANAN PENUH (KURANGI UKURAN GAMBAR)');
+          return false;
+        }
       }
 
       function getThemeObj(key) {
@@ -811,7 +892,7 @@
               >
                 ${
                   game.cover
-                    ? `<img src="${escapeHtml(game.cover)}" alt="" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover opacity-40 pointer-events-none" />`
+                    ? `<img src="${escapeHtml(game.cover)}" alt="" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover opacity-45 pointer-events-none" />`
                     : ''
                 }
                 <div class="relative z-10 flex items-center justify-between w-full">
@@ -859,6 +940,96 @@
         }
         ConsoleSFX.launch();
         window.open(safeUrl, '_blank', 'noopener,noreferrer');
+      }
+
+      /* Cover Editor Helpers */
+      function updateCoverEditorView() {
+        const imgEl = document.getElementById('cover-editor-img');
+        const emptyHint = document.getElementById('cover-empty-hint');
+        const adjustBox = document.getElementById('cover-adjust-controls');
+        const clearBtn = document.getElementById('btn-clear-cover');
+        const zoomSlider = document.getElementById('cover-zoom-range');
+        const zoomLabel = document.getElementById('cover-zoom-label');
+
+        if (coverSourceData) {
+          imgEl.src = coverSourceData;
+          imgEl.classList.remove('hidden');
+          emptyHint.classList.add('hidden');
+          adjustBox.classList.remove('hidden');
+          clearBtn.classList.remove('hidden');
+
+          const pct = Math.round(coverZoom * 100);
+          zoomSlider.value = String(pct);
+          zoomLabel.textContent = `${pct}%`;
+
+          imgEl.style.transform = `translate(${coverPanX}px, ${coverPanY}px) scale(${coverZoom})`;
+        } else {
+          imgEl.src = '';
+          imgEl.classList.add('hidden');
+          emptyHint.classList.remove('hidden');
+          adjustBox.classList.add('hidden');
+          clearBtn.classList.add('hidden');
+        }
+      }
+
+      function resetCoverTransform() {
+        coverZoom = 1;
+        coverPanX = 0;
+        coverPanY = 0;
+        updateCoverEditorView();
+      }
+
+      function setCoverData(dataUrl) {
+        coverSourceData = dataUrl || '';
+        coverZoom = 1;
+        coverPanX = 0;
+        coverPanY = 0;
+        updateCoverEditorView();
+      }
+
+      function exportCroppedCoverDataUrl() {
+        if (!coverSourceData) return '';
+        const imgEl = document.getElementById('cover-editor-img');
+        const stageEl = document.getElementById('cover-editor-stage');
+
+        const natW = imgEl.naturalWidth || 0;
+        const natH = imgEl.naturalHeight || 0;
+        if (!natW || !natH) return coverSourceData;
+
+        const outW = 960;
+        const outH = 540;
+        const canvas = document.createElement('canvas');
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return coverSourceData;
+
+        const stageRect = stageEl.getBoundingClientRect();
+        const stageW = Math.max(1, stageRect.width);
+        const stageH = Math.max(1, stageRect.height);
+
+        // Base "cover" fit inside stage
+        const baseScale = Math.max(stageW / natW, stageH / natH);
+        const dispW = natW * baseScale * coverZoom;
+        const dispH = natH * baseScale * coverZoom;
+        const dispLeft = (stageW - dispW) / 2 + coverPanX;
+        const dispTop = (stageH - dispH) / 2 + coverPanY;
+
+        // Map stage coordinates to exported canvas coordinates
+        const ratioX = outW / stageW;
+        const ratioY = outH / stageH;
+
+        ctx.fillStyle = '#050811';
+        ctx.fillRect(0, 0, outW, outH);
+        ctx.drawImage(
+          imgEl,
+          dispLeft * ratioX,
+          dispTop * ratioY,
+          dispW * ratioX,
+          dispH * ratioY
+        );
+
+        return canvas.toDataURL('image/jpeg', 0.82);
       }
 
       /* Modal Add/Edit */
@@ -918,7 +1089,7 @@
         const titleField = document.getElementById('field-title');
         const urlField = document.getElementById('field-url');
         const tagField = document.getElementById('field-tag');
-        const coverField = document.getElementById('field-cover');
+        document.getElementById('input-cover-file').value = '';
 
         if (editGame) {
           heading.textContent = 'EDIT GAME';
@@ -926,18 +1097,18 @@
           titleField.value = editGame.title || '';
           urlField.value = editGame.url === '#' ? '' : (editGame.url || '');
           tagField.value = editGame.tag || '';
-          coverField.value = editGame.cover || '';
           formTheme = editGame.theme || 'cyan';
           formIcon = editGame.icon || '🎮';
+          setCoverData(editGame.cover || '');
         } else {
           heading.textContent = 'TAMBAH GAME';
           idField.value = '';
           titleField.value = '';
           urlField.value = '';
           tagField.value = '';
-          coverField.value = '';
           formTheme = 'cyan';
           formIcon = '🎮';
+          setCoverData('');
         }
 
         renderModalPickers();
@@ -947,6 +1118,7 @@
       }
 
       function closeGameModal() {
+        isDraggingCover = false;
         const modal = document.getElementById('game-modal');
         modal.classList.add('hidden');
         modal.classList.remove('flex');
@@ -996,188 +1168,18 @@
         document.getElementById('btn-prev-tile').addEventListener('click', () => selectIndex(selectedIndex - 1, true));
         document.getElementById('btn-next-tile').addEventListener('click', () => selectIndex(selectedIndex + 1, true));
 
-        /* Auto theme & icon suggestion when typing new game title */
-        document.getElementById('field-title').addEventListener('input', (e) => {
-          const idVal = document.getElementById('field-id').value;
-          if (!idVal) {
-            formTheme = detectAutoTheme(e.target.value);
-            formIcon = detectAutoIcon(e.target.value);
-            renderModalPickers();
-          }
-        });
+        /* Cover File Upload & Editor Events */
+        const coverFileInput = document.getElementById('input-cover-file');
+        document.getElementById('btn-upload-cover').addEventListener('click', () => coverFileInput.click());
 
-        document.getElementById('btn-close-modal').addEventListener('click', closeGameModal);
-        document.getElementById('btn-cancel-modal').addEventListener('click', closeGameModal);
-        document.getElementById('game-modal').addEventListener('click', (e) => {
-          if (e.target.id === 'game-modal') closeGameModal();
-        });
-
-        document.getElementById('game-form').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const id = document.getElementById('field-id').value.trim();
-          const title = document.getElementById('field-title').value.trim();
-          const rawUrl = document.getElementById('field-url').value.trim();
-          const tag = document.getElementById('field-tag').value.trim().toUpperCase() || 'GAME';
-          const cover = document.getElementById('field-cover').value.trim();
-
-          if (!title) {
-            document.getElementById('field-title').focus();
-            return;
-          }
-          if (!rawUrl) {
-            document.getElementById('field-url').focus();
-            return;
-          }
-
-          const cleanUrl = normalizeUrl(rawUrl);
-
-          if (id) {
-            const idx = games.findIndex((g) => g.id === id);
-            if (idx !== -1) {
-              games[idx] = {
-                ...games[idx],
-                title,
-                url: cleanUrl,
-                tag,
-                cover,
-                theme: formTheme,
-                icon: formIcon
-              };
-              selectedIndex = idx;
-            }
-            showToast('TERSIMPAN');
-          } else {
-            const newItem = {
-              id: 'game-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-              title,
-              url: cleanUrl,
-              tag,
-              cover,
-              theme: formTheme,
-              icon: formIcon
-            };
-            games.unshift(newItem);
-            selectedIndex = 0;
-            showToast('GAME DITAMBAHKAN');
-          }
-
-          saveGames();
-          closeGameModal();
-          renderHero();
-          renderStrip();
-        });
-
-        /* Delete Modal */
-        document.getElementById('btn-delete-cancel').addEventListener('click', closeDeleteModal);
-        document.getElementById('delete-modal').addEventListener('click', (e) => {
-          if (e.target.id === 'delete-modal') closeDeleteModal();
-        });
-        document.getElementById('btn-delete-confirm').addEventListener('click', () => {
-          if (!pendingDeleteId) return;
-          games = games.filter((g) => g.id !== pendingDeleteId);
-          if (selectedIndex >= games.length) selectedIndex = Math.max(0, games.length - 1);
-          saveGames();
-          closeDeleteModal();
-          renderHero();
-          renderStrip();
-          showToast('DIHAPUS');
-        });
-
-        /* Export JSON */
-        document.getElementById('btn-export-json').addEventListener('click', () => {
-          const blob = new Blob([JSON.stringify({ app: 'BELAJAR MENGGEMBIRAKAN', games }, null, 2)], {
-            type: 'application/json'
-          });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `BELAJAR_MENGGEMBIRAKAN_${new Date().toISOString().slice(0, 10)}.json`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-          showToast('EKSPOR BERHASIL');
-        });
-
-        /* Import JSON */
-        const importInput = document.getElementById('input-import-file');
-        document.getElementById('btn-import-json').addEventListener('click', () => importInput.click());
-        importInput.addEventListener('change', (e) => {
+        coverFileInput.addEventListener('change', (e) => {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            try {
-              const parsed = JSON.parse(String(reader.result || '{}'));
-              const list = Array.isArray(parsed) ? parsed : parsed.games;
-              if (Array.isArray(list)) {
-                const validItems = list
-                  .filter((item) => item && item.title && item.url)
-                  .map((item) => ({
-                    id: 'imp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-                    title: String(item.title).trim(),
-                    url: normalizeUrl(item.url),
-                    tag: String(item.tag || 'GAME').trim().toUpperCase(),
-                    cover: String(item.cover || '').trim(),
-                    theme: COLOR_THEMES.some((t) => t.key === item.theme) ? item.theme : detectAutoTheme(item.title),
-                    icon: item.icon || detectAutoIcon(item.title)
-                  }));
-                if (validItems.length > 0) {
-                  games = [...validItems, ...games];
-                  selectedIndex = 0;
-                  saveGames();
-                  renderHero();
-                  renderStrip();
-                  showToast(`+${validItems.length} GAME`);
-                }
-              }
-            } catch (err) {}
-            importInput.value = '';
-          };
-          reader.readAsText(file);
-        });
-
-        /* Keyboard Navigation (ArrowLeft, ArrowRight, Enter, Escape) */
-        document.addEventListener('keydown', (e) => {
-          const gameModalOpen = !document.getElementById('game-modal').classList.contains('hidden');
-          const delModalOpen = !document.getElementById('delete-modal').classList.contains('hidden');
-
-          if (e.key === 'Escape') {
-            if (gameModalOpen) closeGameModal();
-            if (delModalOpen) closeDeleteModal();
+          if (!file.type.startsWith('image/')) {
+            showToast('PILIH FILE GAMBAR');
             return;
           }
-
-          if (gameModalOpen || delModalOpen) return;
-          if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
-
-          if (e.key === 'ArrowRight') {
-            e.preventDefault();
-            selectIndex(selectedIndex + 1, true);
-          } else if (e.key === 'ArrowLeft') {
-            e.preventDefault();
-            selectIndex(selectedIndex - 1, true);
-          } else if (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON' && document.activeElement?.tagName !== 'A') {
-            e.preventDefault();
-            launchCurrentGame();
-          }
-        });
-      }
-
-      function init() {
-        ConsoleSFX.init();
-        loadGames();
-        initEvents();
-        renderHero();
-        renderStrip();
-      }
-
-      return { init };
-    })();
-
-    document.addEventListener('DOMContentLoaded', () => {
-      LauncherApp.init();
-    });
-  </script>
-</body>
-</html>
+          const reader = new FileReader();
+          reader.onload = () => {
+            setCoverData(String(reader.result || ''));
+            showToast('GAMBAR DIMUAT');
