@@ -2,11 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>BELAJAR MENGGEMBIRAKAN</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root {
     --accent: #2f7bff;
@@ -15,12 +12,14 @@
     --gap: 18px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
+  html, body { min-height: 100%; }
   body {
     background: #05070d;
     color: #fff;
-    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    overflow: hidden;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
     user-select: none;
   }
@@ -29,22 +28,25 @@
 
   /* ================= BACKGROUND ================= */
   .bg-layer {
-    position: fixed; inset: 0; z-index: 0;
+    position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 0;
     opacity: 0; transition: opacity .7s ease;
     overflow: hidden;
   }
   .bg-layer.show { opacity: 1; }
-  .bg-layer .art { position: absolute; inset: 0; }
-  .bg-layer .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bg-layer .art { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+  .bg-layer .art img { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
   .bg-shade {
-    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none;
     background:
       linear-gradient(180deg, rgba(5,7,13,.78) 0%, rgba(5,7,13,.15) 28%, rgba(5,7,13,.35) 52%, rgba(5,7,13,.94) 82%, #05070d 100%),
       linear-gradient(90deg, rgba(5,7,13,.65) 0%, rgba(5,7,13,0) 55%);
   }
 
   /* ================= LAYOUT ================= */
-  .app { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; }
+  .app { position: relative; z-index: 2; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  .spacer { min-height: 12px; }
+  .row { -webkit-overflow-scrolling: touch; }
+  #nojs { position: relative; z-index: 90; margin: 16px; padding: 14px 16px; border-radius: 12px; background: #fff; color: #0b0f1a; font-size: 14px; line-height: 1.5; }
 
   /* Top bar */
   .topbar {
@@ -61,7 +63,7 @@
     font-weight: 800; letter-spacing: .14em; font-size: 13px; color: rgba(255,255,255,.75);
     display: flex; align-items: center; gap: 10px; margin-right: 8px;
   }
-  .brand .ps {
+  .brand .logo {
     width: 26px; height: 26px; border-radius: 8px; background: rgba(255,255,255,.12);
     display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #fff;
   }
@@ -111,10 +113,10 @@
     opacity: 1; transform: none;
     box-shadow: 0 0 0 4px #fff, 0 0 0 7px rgba(255,255,255,.18), 0 26px 50px rgba(0,0,0,.65), 0 0 60px var(--glow, rgba(47,123,255,.45));
   }
-  .tile .cov { position: absolute; inset: 0; overflow: hidden; }
-  .tile .cov img, .cov-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .tile .cov { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; }
+  .tile .cov img, .cov-box img { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
   .tile .fallback {
-    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
     padding: 12px; text-align: center;
   }
   .tile .fallback .ic { font-size: 44px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
@@ -122,7 +124,7 @@
   .tile.active .fallback .ic { font-size: 64px; }
   .tile.active .fallback .nm { font-size: 17px; }
   .tile .gloss {
-    position: absolute; inset: 0; pointer-events: none;
+    position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;
     background: linear-gradient(160deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 38%);
   }
   .tile.add {
@@ -185,7 +187,7 @@
 
   /* ================= MODAL ================= */
   .overlay {
-    position: fixed; inset: 0; z-index: 50; display: none;
+    position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 50; display: none;
     align-items: center; justify-content: center; padding: 16px;
     background: rgba(3,5,10,.78); backdrop-filter: blur(14px);
   }
@@ -221,14 +223,14 @@
     border: 2px solid rgba(255,255,255,.2);
     touch-action: none;
   }
-  .cov-box.sq { width: 100%; aspect-ratio: 1/1; cursor: grab; }
+  .cov-box.sq { width: 100%; height: 0; padding-top: 100%; cursor: grab; }
   .cov-box.sq:active { cursor: grabbing; }
   .cov-box .empty {
-    position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+    position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: grid; place-items: center; text-align: center;
     font-size: 13px; color: rgba(255,255,255,.4); padding: 20px;
   }
   .cov-box .grid-lines {
-    position: absolute; inset: 0; pointer-events: none;
+    position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;
     background-image:
       linear-gradient(rgba(255,255,255,.22) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255,255,255,.22) 1px, transparent 1px);
@@ -236,7 +238,7 @@
     opacity: 0; transition: opacity .2s;
   }
   .cov-box.dragging .grid-lines, .cov-box:hover .grid-lines { opacity: 1; }
-  .cov-box.wide { aspect-ratio: 16/9; margin-top: 10px; border-radius: 12px; border-width: 1px; }
+  .cov-box.wide { width: 100%; height: 0; padding-top: 56.25%; margin-top: 10px; border-radius: 12px; border-width: 1px; }
   .small-hint { font-size: 11px; color: rgba(255,255,255,.45); margin-top: 6px; }
 
   .slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
@@ -294,9 +296,39 @@
     .swatches, .icons { grid-template-columns: repeat(4, 1fr); }
     .pill .t { display: none; }
   }
+
+  @media (max-width: 720px) {
+    .brand { font-size: 11px; letter-spacing: .08em; margin-right: 0; }
+    .nav { gap: 16px; }
+    .tools { flex-wrap: wrap; }
+    .info .meta { min-width: 0; width: 100%; }
+    .actions { width: 100%; flex-wrap: wrap; }
+    .actions .btn-ghost { flex: 1; }
+    .actions .btn-play { flex: 1 0 100%; order: -1; justify-content: center; }
+    .field input[type=text], .field input[type=url] { font-size: 16px; }
+    .sheet { max-height: 88vh; max-height: 88dvh; }
+    #toasts { left: 16px; right: 16px; }
+    .hints { justify-content: center; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  }
+  /* HP posisi miring */
+  @media (max-height: 500px) {
+    :root { --tile: 90px; --tile-active: 118px; --gap: 12px; }
+    .topbar { padding: 10px 18px 0; flex-wrap: wrap; gap: 8px; }
+    .brand span:last-child, .clock { display: none; }
+    .row { padding-top: 12px; padding-bottom: 12px; }
+    .tile .fallback { padding: 6px; gap: 4px; }
+    .tile .fallback .ic, .tile.active .fallback .ic { font-size: 30px; }
+    .tile .fallback .nm, .tile.active .fallback .nm { font-size: 11px; letter-spacing: .02em; }
+    .info { min-height: 0; padding-bottom: 10px; }
+    .info .meta h2 { font-size: 26px; }
+    .btn-play { height: 48px; }
+    .hints { display: none; }
+  }
 </style>
 </head>
 <body>
+
+<div id="nojs">Aplikasi belum berjalan. Buka file ini dengan browser <b>Google Chrome</b> atau <b>Safari</b>, jangan lewat pratinjau WhatsApp atau pengelola file.</div>
 
 <div id="bg-a" class="bg-layer"></div>
 <div id="bg-b" class="bg-layer"></div>
@@ -307,16 +339,17 @@
   <!-- TOP BAR -->
   <header class="topbar">
     <div class="nav">
-      <div class="brand"><span class="ps">BM</span><span>BELAJAR MENGGEMBIRAKAN</span></div>
+      <div class="brand"><span class="logo">BM</span><span>BELAJAR MENGGEMBIRAKAN</span></div>
       <span class="item on">Game</span>
       <span class="item">Koleksi</span>
     </div>
     <div class="tools">
       <span class="clock" id="clock">--:--</span>
       <button class="pill primary" id="btn-add" type="button">+ <span class="t">Tambah Game</span></button>
+      <button class="pill" id="btn-share" type="button">Bagikan</button>
       <button class="pill" id="btn-export" type="button">Ekspor</button>
       <button class="pill" id="btn-import" type="button">Impor</button>
-      <input id="file-import" type="file" accept=".json,application/json" hidden />
+      <input id="file-import" type="file" accept=".json,application/json,text/plain" hidden />
       <button class="round" id="btn-sound" type="button" title="Suara" aria-label="Suara">🔊</button>
     </div>
   </header>
@@ -439,8 +472,13 @@
   </div>
 </div>
 
+<script id="bawaan" type="application/json">null</script>
+
 <script>
 (() => {
+  /* Salinan halaman asli, dipakai tombol Bagikan */
+  const SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const STAMP_KEY = 'BELAJAR_MENGGEMBIRAKAN_BAWAAN';
   const KEY = 'BELAJAR_MENGGEMBIRAKAN_LAUNCHER_V2';
   const OLD_KEY = 'BELAJAR_MENGGEMBIRAKAN_LAUNCHER_V1';
   const SOUND_KEY = 'BELAJAR_MENGGEMBIRAKAN_SOUND_V1';
@@ -465,7 +503,23 @@
   ];
 
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+  /* Penyimpanan aman: sebagian browser HP memblokir localStorage */
+  const memory = {};
+  const store = {
+    get(k) {
+      if (k in memory) return memory[k];
+      try { return window.localStorage.getItem(k); } catch (e) { return null; }
+    },
+    set(k, v) {
+      try { window.localStorage.setItem(k, v); delete memory[k]; return true; }
+      catch (e) {
+        if (e && /quota/i.test(e.name)) return false;
+        memory[k] = String(v); return true;
+      }
+    }
+  };
+  const esc = (s) => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const theme = (k) => THEMES.find((t) => t.key === (LEGACY_THEME[k] || k)) || THEMES[0];
 
@@ -511,8 +565,8 @@
       } catch (e) {}
     }
     return {
-      init() { const s = localStorage.getItem(SOUND_KEY); if (s !== null) on = s === 'true'; sync(); },
-      toggle() { on = !on; localStorage.setItem(SOUND_KEY, String(on)); sync(); if (on) tone(660, .08); },
+      init() { const s = store.get(SOUND_KEY); if (s !== null) on = s === 'true'; sync(); },
+      toggle() { on = !on; store.set(SOUND_KEY, String(on)); sync(); if (on) tone(660, .08); },
       nav() { tone(740, .05, .035); },
       launch() { tone(523, .09, .06); setTimeout(() => tone(784, .12, .06), 70); setTimeout(() => tone(1046, .2, .05), 150); },
       ok() { tone(880, .08, .045); }
@@ -543,10 +597,19 @@
   let lastBgKey = '';
 
   function load() {
+    /* Daftar game yang ditanam lewat tombol Bagikan */
     try {
-      let raw = localStorage.getItem(KEY);
+      const d = JSON.parse($('bawaan').textContent);
+      if (d && Array.isArray(d.games) && store.get(STAMP_KEY) !== String(d.stamp)) {
+        games = d.games;
+        if (save()) store.set(STAMP_KEY, String(d.stamp));
+        return;
+      }
+    } catch (e) {}
+    try {
+      let raw = store.get(KEY);
       if (raw === null) {
-        const old = localStorage.getItem(OLD_KEY);
+        const old = store.get(OLD_KEY);
         if (old !== null) {
           const arr = JSON.parse(old);
           games = (Array.isArray(arr) ? arr : []).map((g) => ({ cx: 50, cy: 50, cz: 1, ...g, theme: LEGACY_THEME[g.theme] || g.theme }));
@@ -561,8 +624,8 @@
     } catch (e) { games = []; }
   }
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(games)); return true; }
-    catch (e) { toast('PENYIMPANAN PENUH — GUNAKAN GAMBAR LEBIH KECIL'); return false; }
+    if (store.set(KEY, JSON.stringify(games))) return true;
+    toast('PENYIMPANAN PENUH — GUNAKAN GAMBAR LEBIH KECIL'); return false;
   }
 
   /* ---------- Render ---------- */
@@ -655,7 +718,9 @@
     const u = normalizeUrl(g.url);
     if (u === '#') { openModal(g); return; }
     SFX.launch();
-    window.open(u, '_blank', 'noopener,noreferrer');
+    const a = document.createElement('a');
+    a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    document.body.appendChild(a); a.click(); a.remove();
   }
 
   /* ---------- Modal ---------- */
@@ -699,7 +764,7 @@
     $('f-file').value = '';
     renderPickers(); renderPreview();
     $('modal').classList.add('open');
-    setTimeout(() => $('f-title').focus(), 50);
+    if (window.matchMedia('(pointer: fine)').matches) setTimeout(() => $('f-title').focus(), 50);
   }
   function closeModal() { $('modal').classList.remove('open'); }
 
@@ -828,6 +893,16 @@
     document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
     toast('EKSPOR BERHASIL');
   }
+  function shareApp() {
+    const data = JSON.stringify({ stamp: Date.now(), games }).replace(/</g, '\\u003c');
+    const html = SOURCE.replace(/(<script id="bawaan" type="application\/json">)[\s\S]*?(<\/script>)/, (m, a, b) => a + data + b);
+    const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'index.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('FILE index.html DIUNDUH');
+  }
   function importJson(file) {
     const r = new FileReader();
     r.onload = () => {
@@ -894,6 +969,7 @@
     $('btn-edit').addEventListener('click', () => { if (games[sel]) openModal(games[sel]); });
     $('btn-del').addEventListener('click', openDelete);
     $('btn-play').addEventListener('click', launch);
+    $('btn-share').addEventListener('click', shareApp);
     $('btn-export').addEventListener('click', exportJson);
     $('btn-import').addEventListener('click', () => $('file-import').click());
     $('file-import').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) importJson(f); });
@@ -927,6 +1003,7 @@
 
     tick(); setInterval(tick, 15000);
     renderAll(); initGamepad();
+    $('nojs').style.display = 'none';
   }
 
   document.addEventListener('DOMContentLoaded', init);
